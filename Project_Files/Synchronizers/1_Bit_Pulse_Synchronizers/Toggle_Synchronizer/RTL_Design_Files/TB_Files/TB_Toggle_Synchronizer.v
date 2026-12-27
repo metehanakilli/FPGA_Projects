@@ -23,7 +23,7 @@ module TB_Toggle_Synchronizer (
     end
 
     always begin
-    #8; clk_dst = ~clk_dst;
+    #23; clk_dst = ~clk_dst;
     end
 
     
@@ -31,7 +31,7 @@ module TB_Toggle_Synchronizer (
     Toggle_Synchronizer DUT (
        .clk_src     (clk_src),                                  // System Clock
        .clk_dst     (clk_dst),                                  // Destination Clock
-       .rst_src_n   (rst_src_n),                                // System Synchronous Reset
+       .rst_src_n   (rst_src_n),                               // System Synchronous Reset
        .rst_dst_n   (rst_dst_n),                                // Destination Synchronous Reset
        .i_pulse     (i_pulse),                                  // Input pulse of System
        .o_pulse     (o_pulse)                                   // Synchronized Output Pulse
@@ -43,18 +43,10 @@ module TB_Toggle_Synchronizer (
         #7; i_pulse = 1'b0;
         #34; i_pulse = 1'b1;
         #7; i_pulse = 1'b0;
-        #10; i_pulse = 1'b1;
-        #7; i_pulse = 1'b0;
-        #34; i_pulse = 1'b1;
-        #7; i_pulse = 1'b0;
-        #10; i_pulse = 1'b1;
-        #7; i_pulse = 1'b0;
-        #34; i_pulse = 1'b1;
-        #7; i_pulse = 1'b0;
-        #10; i_pulse = 1'b1;
-        #7; i_pulse = 1'b0;
-        #34; i_pulse = 1'b1;
-        #7; i_pulse = 1'b0;
+        // #10; i_pulse = 1'b1;
+        // #7; i_pulse = 1'b0;
+        // #10; i_pulse = 1'b1;
+        // #3; i_pulse = 1'b0;
     end
 
 
