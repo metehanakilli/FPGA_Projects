@@ -4,10 +4,10 @@
 <!-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.                   -->
 <!-- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.   -->
 
-<Project Product="Vivado" Version="7" Minor="73" Path="C:/Github_Repositories/FPGA_Projects/Project_Files/2FF_Synchronizer/Project_2FF_Synchronizer/Project_2FF_Synchronizer.xpr">
+<Project Product="Vivado" Version="7" Minor="73" Path="C:/Github_Repositories/FPGA_Projects/Project_Files/Synchronizers/1_Bit_Synchronizers/Edge_Detected_Synchronizer/Edge_Detected_Synch_Project/Edge_Detected_Synch_Project.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
-    <Option Name="Id" Val="a736e5ac6c7446bc8513f7567414181d"/>
+    <Option Name="Id" Val="df5b96a9afa44ff4929735dd20387211"/>
     <Option Name="Part" Val="xc7a200tsbg484-3"/>
     <Option Name="CompiledLibDir" Val="$PCACHEDIR/compile_simlib"/>
     <Option Name="CompiledLibDirXSim" Val=""/>
@@ -76,7 +76,14 @@
   <FileSets Version="1" Minor="32">
     <FileSet Name="sources_1" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
       <Filter Type="Srcs"/>
-      <File Path="$PPRDIR/../RTL_Design_Files/RTL_Files/FF_Synchronizer.v">
+      <File Path="$PPRDIR/../RTL_Design_Files/RTL_Files/Edge_Detected_Synchronizer.v">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../RTL_Design_Files/TB_Files/TB_Edge_Detected_Synchronizer.v">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -85,7 +92,7 @@
       </File>
       <Config>
         <Option Name="DesignMode" Val="RTL"/>
-        <Option Name="TopModule" Val="FF_Synchronizer"/>
+        <Option Name="TopModule" Val="TB_Edge_Detected_Synchronizer"/>
         <Option Name="TopAutoSet" Val="TRUE"/>
       </Config>
     </FileSet>
@@ -96,16 +103,9 @@
       </Config>
     </FileSet>
     <FileSet Name="sim_1" Type="SimulationSrcs" RelSrcDir="$PSRCDIR/sim_1" RelGenDir="$PGENDIR/sim_1">
-      <File Path="$PPRDIR/../RTL_Design_Files/TB_Files/TB_FF_Synchronizer.v">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="implementation"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
       <Config>
         <Option Name="DesignMode" Val="RTL"/>
-        <Option Name="TopModule" Val="TB_FF_Synchronizer"/>
+        <Option Name="TopModule" Val="TB_Edge_Detected_Synchronizer"/>
         <Option Name="TopLib" Val="xil_defaultlib"/>
         <Option Name="TopAutoSet" Val="TRUE"/>
         <Option Name="TransportPathDelay" Val="0"/>

@@ -13,17 +13,33 @@
 // 
 // Dependencies: 
 // 
--- Revision:
--- Revision 0.01 - File Created
--- Additional Comments:
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
 /////////////////////////////////////////////////////////////////////////////////
 
 
-module 2FF_Synchronizer (
+module NFF_Synchronizer #(
+    parameter integer FF_NUM = 3 //N=3 
+)(
     input wire clk,
     input wire rst_n,
-    input wire i_data,
-    output wire o_data
-    );
+    input wire din,
+    output ddout   
+);
 
-reg 
+    wire [FF_NUM:0] dout; 
+    assign dout[0] = din;
+
+    genvar i;
+    for(i=0 ; i<FF_NUM ; i=i+1) begin
+        FF_Unit  aradaki_FFler(
+            .clk    (clk),
+            .rst_n  (rst_n),
+            .din    (dout[i]),
+            .dout   (dout[i+1])
+        );
+    end
+    
+    assign ddout = dout[FF_NUM];
+endmodule
