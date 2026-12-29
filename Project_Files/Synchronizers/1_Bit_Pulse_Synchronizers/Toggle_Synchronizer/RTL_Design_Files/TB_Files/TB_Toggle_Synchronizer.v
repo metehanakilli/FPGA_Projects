@@ -31,7 +31,7 @@ module TB_Toggle_Synchronizer (
     Toggle_Synchronizer DUT (
        .clk_src     (clk_src),                                  // System Clock
        .clk_dst     (clk_dst),                                  // Destination Clock
-       .rst_src_n   (rst_src_n),                               // System Synchronous Reset
+       .rst_src_n   (rst_src_n),                                // System Synchronous Reset
        .rst_dst_n   (rst_dst_n),                                // Destination Synchronous Reset
        .i_pulse     (i_pulse),                                  // Input pulse of System
        .o_pulse     (o_pulse)                                   // Synchronized Output Pulse
